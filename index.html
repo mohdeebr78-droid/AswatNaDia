@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة أجمل صوت | الدائرة القرآنية - حي الأمل</title>
+
+    <!-- استيراد خط Tajawal وخط Amiri من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- إعداد الألوان والخطوط المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emeraldDark: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#0f3d2e',
+                        },
+                        gold: {
+                            100: '#fbf3d5',
+                            200: '#f5e3a3',
+                            300: '#e9cc6e',
+                            400: '#d4af37',
+                            500: '#b89427',
+                            600: '#9a781c',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- تنسيقات إضافية نظيفة -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .islamic-hero-bg {
+            background-color: #064e3b;
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0f3d2e;
+        }
+
+
+        /* تنسيق بطاقات اختيار مجال المشاركة */
+
+
+        .track-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 9px;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.track-card:hover {
+    border-color: #d97706;
+    background: #fffbeb;
+}
+
+.track-check {
+    margin-right: auto;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    transition: all 0.18s ease;
+}
+
+.track-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f0f9f5;
+    color: #064e3b;
+    border: 1px solid #d1fae5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+/* الحالة المختارة */
+input[name="participationTrack"]:checked + .track-card {
+    border-color: #064e3b;
+    background: #ecfdf5;
+    box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.12);
+}
+
+input[name="participationTrack"]:checked + .track-card .track-check {
+    border-color: #064e3b;
+    background: #064e3b;
+    color: #fcd34d;
+}
+
+input[name="participationTrack"]:checked + .track-card .track-icon {
+    background: #064e3b;
+    color: #fcd34d;
+    border-color: #064e3b;
+}
+
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-gold-200 selection:text-emeraldDark-950">
+
+    <!-- ======================== 1. الهيدر العلوي (Navbar) ======================== -->
+    <header class="bg-emeraldDark-900 text-white border-b-2 border-gold-400 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار الرسمي والنص -->
+            <a href="#top" onclick="showPublicView()" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-full bg-white p-0.5 border-2 border-gold-400 shadow-md overflow-hidden flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                    <img src="شعار.jpeg" alt="شعار الدائرة القرآنية - حي الأمل" class="w-full h-full object-contain rounded-full" onerror="this.src='https://placehold.co/100x100/ffffff/064e3b?text=شعار'">
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-white leading-tight">الدائرة القرآنية - حي الأمل</h1>
+                    <p class="text-xs sm:text-sm font-bold text-gold-300 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 inline-block"></span>
+                        قسم الأصوات الندية
+                    </p>
+                </div>
+            </a>
+
+            <!-- أزرار التنقل -->
+            <nav class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <button type="button" onclick="navigateToSection('heroSection')" class="hidden sm:inline-flex items-center px-3 py-2 rounded-xl text-emeraldDark-50 hover:text-gold-300 hover:bg-white/10 text-sm font-bold transition-all">
+                    عن البرنامج
+                </button>
+                <button type="button" onclick="navigateToSection('registerSection')" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-emeraldDark-950 text-xs sm:text-sm font-extrabold shadow-sm transition-all active:scale-95">
+                    <span>سجّل الآن</span>
+                </button>
+                <button id="toggleAdminBtn" type="button" onclick="toggleAdminView()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-gold-400/50 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    <span id="toggleAdminText">لوحة الإدارة</span>
+                    <span id="headerCountBadge" class="bg-gold-400 text-emeraldDark-950 text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ======================== 2. شريط الإعلان الترحيبي الذهبي ======================== -->
+        <div class="bg-gradient-to-l from-gold-500 via-gold-400 to-gold-500 text-emeraldDark-950 text-center py-2 px-4 text-xs sm:text-sm font-extrabold shadow-inner">
+            ✨ إعلان هام: تم فتح باب التسجيل والالتحاق ببرنامج الأصوات الندية ومسابقة أجمل صوت — بادر بالتسجيل الآن!
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="top" class="flex-grow">
+
+        <!-- ======================== واجهة الزائر (Hero + Form) ======================== -->
+        <div id="publicView" class="animate-fade-in">
+
+            <!-- ======================== 3. القسم الرئيسي (Hero) ======================== -->
+            <section id="heroSection" class="islamic-hero-bg relative overflow-hidden text-white pt-10 pb-20 sm:pt-14 sm:pb-24 px-4">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-gold-400/10 blur-3xl rounded-full pointer-events-none"></div>
+
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <!-- الشعار الرسمي بحجم أكبر -->
+                    <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-6 rounded-full bg-white p-1.5 shadow-2xl border-4 border-gold-400 flex items-center justify-center overflow-hidden">
+                        <img src="شعار.jpeg" alt="شعار الدائرة القرآنية - حي الأمل" class="w-full h-full object-contain rounded-full" onerror="this.src='https://placehold.co/200x200/ffffff/064e3b?text=شعار'">
+                    </div>
+
+                    <!-- آية قرآنية -->
+                    <p class="font-amiri text-xl sm:text-2xl text-gold-200 mb-4 tracking-wide">
+                        ﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾
+                    </p>
+
+                    <!-- شارة القسم -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-bold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        الدائرة القرآنية - حي الأمل | قسم الأصوات الندية
+                    </div>
+
+                    <!-- العنوان الرئيسي -->
+                    <h2 class="text-3xl sm:text-5xl font-black leading-tight mb-4 text-white drop-shadow-sm">
+                        مسابقة أجمل صوت - <span class="text-gold-300">برنامج الأصوات الندية</span>
+                    </h2>
+
+                    <!-- الوصف المختصر المشجع -->
+                    <p class="text-sm sm:text-lg text-emeraldDark-50/90 max-w-2xl mx-auto leading-relaxed mb-8">
+                        تعلن <strong class="text-gold-200">الدائرة القرآنية - حي الأمل</strong> عن فتح باب التسجيل والالتحاق ببرنامج الأصوات الندية والمشاركة في مسابقة أجمل صوت في تلاوة القرآن الكريم. ندعو جميع أصحاب الأصوات العذبة والمواهب القرآنية للمبادرة بالتسجيل.
+                    </p>
+
+                    <!-- زر الانتقال السلس إلى نموذج التسجيل -->
+                    <button type="button" onclick="navigateToSection('registerSection')" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-l from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-emeraldDark-950 font-black text-base sm:text-lg shadow-xl transition-all duration-200 active:scale-95">
+                        <span>الانتقال إلى نموذج التسجيل</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ======================== 4. نموذج التسجيل التفاعلي ======================== -->
+            <section id="registerSection" class="max-w-2xl mx-auto px-4 -mt-12 sm:-mt-14 pb-16 relative z-20 scroll-mt-32">
+                <div class="bg-white rounded-3xl shadow-xl border border-gold-200 overflow-hidden">
+                    <!-- ترويسة بطاقة النموذج -->
+                    <div class="bg-gradient-to-l from-emeraldDark-900 to-emeraldDark-800 text-white px-6 py-5 border-b-2 border-gold-400 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black">استمارة التسجيل في المسابقة</h3>
+                            <p class="text-xs sm:text-sm text-emeraldDark-100 mt-1">يرجى تعبئة جميع الحقول المطلوبة بدقة</p>
+                        </div>
+                        <div class="hidden sm:flex w-11 h-11 rounded-xl bg-white/10 items-center justify-center border border-gold-400/40 flex-shrink-0">
+                            <svg class="w-6 h-6 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- النموذج -->
+                    <form id="registrationForm" class="p-6 sm:p-8 space-y-5" novalidate>
+
+                        <!-- صندوق تنبيه عام بالأخطاء -->
+                        <div id="formErrorBox" class="hidden bg-red-50 border-r-4 border-red-600 text-red-800 px-4 py-3.5 rounded-xl text-sm font-bold flex items-start gap-2.5 shadow-sm">
+                            <svg class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                            </svg>
+                            <span id="formErrorText">يرجى تصحيح الأخطاء الموجودة في النموذج قبل الإرسال.</span>
+                        </div>
+
+                        <!-- حقل الاسم الرباعي -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-bold text-emeraldDark-950 mb-1.5">
+                                الاسم الرباعي <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="مثال: أحمد محمد خالد المصري"
+                                oninput="handleFieldInput('fullName')"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700 focus:border-transparent transition-all text-sm sm:text-base"
+                            >
+                            <p id="fullNameError" class="hidden text-xs font-bold text-red-600 mt-1.5"></p>
+                        </div>
+
+                        <!-- حقل رقم الجوال -->
+                        <div>
+                            <label for="phone" class="block text-sm font-bold text-emeraldDark-950 mb-1.5">
+                                رقم الجوال <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                dir="ltr"
+                                placeholder="059xxxxxxx"
+                                oninput="handleFieldInput('phone')"
+                                class="w-full px-4 py-3 text-right rounded-xl border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700 focus:border-transparent transition-all text-sm sm:text-base"
+                            >
+                            <p class="text-xs text-slate-500 mt-1">أرقام فقط، ولا يقل عن 10 أرقام.</p>
+                            <p id="phoneError" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                        </div>
+
+                        <!-- حقل رقم الواتس -->
+                        <div>
+                            <label for="whatsapp" class="block text-sm font-bold text-emeraldDark-950 mb-1.5">
+                                رقم الواتس <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="whatsapp"
+                                name="whatsapp"
+                                dir="ltr"
+                                placeholder="00970591234567"
+                                oninput="handleFieldInput('whatsapp')"
+                                class="w-full px-4 py-3 text-right rounded-xl border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700 focus:border-transparent transition-all text-sm sm:text-base"
+                            >
+                            <p class="text-xs text-slate-500 mt-1">
+                                أرقام فقط، يجب أن يبدأ بـ <span class="font-bold text-emeraldDark-900" dir="ltr">00970</span> أو <span class="font-bold text-emeraldDark-900" dir="ltr">00972</span> وطوله لا يقل عن 13 رقماً.
+                            </p>
+                            <p id="whatsappError" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                        </div>
+
+                        <!-- حقل مكان السكن -->
+                        <div>
+                            <label for="address" class="block text-sm font-bold text-emeraldDark-950 mb-1.5">
+                                مكان السكن <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="address"
+                                name="address"
+                                placeholder="مثال: حي الأمل - بالقرب من ..."
+                                oninput="handleFieldInput('address')"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700 focus:border-transparent transition-all text-sm sm:text-base"
+                            >
+                            <p id="addressError" class="hidden text-xs font-bold text-red-600 mt-1.5"></p>
+                        </div>
+
+                        <!-- حقل أقرب مسجد -->
+                        <div>
+                            <label for="mosque" class="block text-sm font-bold text-emeraldDark-950 mb-1.5">
+                                أقرب مسجد <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="mosque"
+                                name="mosque"
+                                placeholder="اكتب اسم أقرب مسجد إليك"
+                                oninput="handleFieldInput('mosque')"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700 focus:border-transparent transition-all text-sm sm:text-base"
+                            >
+                            <p id="mosqueError" class="hidden text-xs font-bold text-red-600 mt-1.5"></p>
+                        </div>
+
+                       <!-- ================================================ اختيار الخيارات هنا = -->
+
+
+                       <div class="space-y-3 pt-2">
+    <label class="block text-sm font-bold text-emeraldDark-950">
+        مجال المشاركة <span class="text-red-600">*</span>
+    </label>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <!-- الخيار الأول: القرآن الكريم -->
+        <label class="block cursor-pointer">
+            <input type="radio" name="participationTrack" value="صوت ندي في القرآن الكريم"
+                   class="sr-only" onchange="handleFieldInput('participationTrack')">
+            <div class="track-card">
+                <span class="track-check">✓</span>
+                <div class="track-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="track-title text-sm font-bold text-slate-800">صوت ندي في القرآن الكريم</div>
+                    <div class="text-xs text-slate-500 mt-1">تلاوة وتجويد بأداء مميز</div>
+                </div>
+            </div>
+        </label>
+
+        <!-- الخيار الثاني: الأنشودة -->
+        <label class="block cursor-pointer">
+            <input type="radio" name="participationTrack" value="صوت ندي في الأنشودة"
+                   class="sr-only" onchange="handleFieldInput('participationTrack')">
+            <div class="track-card">
+                <span class="track-check">✓</span>
+                <div class="track-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                              d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="track-title text-sm font-bold text-slate-800">صوت ندي في الأنشودة</div>
+                    <div class="text-xs text-slate-500 mt-1">إنشاد هادف بصوت عذب</div>
+                </div>
+            </div>
+        </label>
+
+        <!-- الخيار الثالث: كلاهما -->
+        <label class="block cursor-pointer">
+            <input type="radio" name="participationTrack" value="كلاهما"
+                   class="sr-only" onchange="handleFieldInput('participationTrack')">
+            <div class="track-card">
+                <span class="track-check">✓</span>
+                <div class="track-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                              d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="track-title text-sm font-bold text-slate-800">كلاهما</div>
+                    <div class="text-xs text-slate-500 mt-1">القرآن الكريم والأنشودة معاً</div>
+                </div>
+            </div>
+        </label>
+    </div>
+
+    <p id="participationTrackError" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+</div>
+
+
+
+                        <!-- زر الإرسال -->
+                        <div class="pt-2">
+                            <button
+                                type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-l from-emeraldDark-900 to-emeraldDark-700 hover:from-emeraldDark-800 hover:to-emeraldDark-600 text-white font-extrabold text-base sm:text-lg shadow-lg border-b-4 border-gold-400 transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98]"
+                            >
+                                
+                                <span>إرسال طلب التسجيل</span>
+                                <svg class="w-5 h-5 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================== 5. لوحة الإدارة ======================== -->
+        <section id="adminView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
+            <!-- عنوان اللوحة -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-emeraldDark-900">لوحة الإدارة — قائمة المسجلين</h2>
+                    <p class="text-sm text-slate-600 mt-1">مسابقة أجمل صوت | برنامج الأصوات الندية - حي الأمل</p>
+                </div>
+                <button type="button" onclick="showPublicView()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>العودة لصفحة التسجيل</span>
+                </button>
+            </div>
+
+            <!-- الإحصائيات والبحث والأزرار -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                <!-- العداد الإجمالي -->
+                <div class="bg-gradient-to-l from-emeraldDark-900 to-emeraldDark-800 text-white rounded-2xl p-5 shadow-md border-r-4 border-gold-400 flex items-center justify-between">
+                    <div>
+                        <p class="text-emeraldDark-100 text-xs sm:text-sm font-bold">إجمالي المسجلين</p>
+                        <p id="totalCountDisplay" class="text-3xl sm:text-4xl font-black mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center border border-gold-400/30">
+                        <svg class="w-6 h-6 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- البحث والأزرار -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-gold-200 flex flex-col gap-3">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        oninput="renderParticipants()"
+                        placeholder="ابحث بالاسم أو رقم الجوال أو الواتس أو المسجد أو السكن..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDark-700"
+                    >
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exportToCSV()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDark-800 hover:bg-emeraldDark-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>تصدير Excel (CSV)</span>
+                        </button>
+                        <button type="button" onclick="copyAllData()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>نسخ القائمة</span>
+                        </button>
+                        <button type="button" onclick="openClearAllModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            <span>مسح الكل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول المسجلين -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-emeraldDark-50 border-b border-emeraldDark-100 text-emeraldDark-950 text-xs sm:text-sm font-extrabold">
+                                <th class="py-3.5 px-4 w-12 text-center">م</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">الاسم الرباعي</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">رقم الجوال</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">رقم الواتس</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">مكان السكن</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">أقرب مسجد</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">تاريخ التسجيل</th>
+                                <th class="py-3.5 px-4 text-center w-20">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participantsTableBody" class="divide-y divide-slate-100 text-sm text-slate-700"></tbody>
+                    </table>
+                </div>
+
+                <!-- حالة عدم وجود سجلات -->
+                <div id="emptyState" class="hidden py-14 px-4 text-center">
+                    <p class="text-base font-bold text-slate-700">لا توجد سجلات مطابقة حالياً</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">ستظهر بيانات المشاركين هنا فور قيامهم بالتسجيل.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================== نافذة تأكيد التسجيل (Success Modal) ======================== -->
+    <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emeraldDark-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-gold-400 animate-fade-in">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emeraldDark-100 flex items-center justify-center border-4 border-emeraldDark-50">
+                <svg class="w-9 h-9 text-emeraldDark-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-black text-emeraldDark-900 mb-2">تم تسجيلك بنجاح!</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                جزاك الله خيراً، تم استلام طلبك في <strong class="text-gold-600">برنامج الأصوات الندية - مسابقة أجمل صوت</strong>.
+            </p>
+            <!-- ملخص بيانات المسجل -->
+            <div class="bg-emeraldDark-50 border border-emeraldDark-100 rounded-2xl p-4 mb-6 text-right text-xs sm:text-sm space-y-2">
+                <div class="flex justify-between gap-2"><span class="font-bold text-slate-600">الاسم:</span><span id="modalName" class="font-bold text-emeraldDark-950"></span></div>
+                <div class="flex justify-between gap-2"><span class="font-bold text-slate-600">الجوال:</span><span id="modalPhone" class="font-mono font-bold text-emeraldDark-950" dir="ltr"></span></div>
+                <div class="flex justify-between gap-2"><span class="font-bold text-slate-600">الواتس:</span><span id="modalWhatsapp" class="font-mono font-bold text-emeraldDark-950" dir="ltr"></span></div>
+                <div class="flex justify-between gap-2"><span class="font-bold text-slate-600">السكن:</span><span id="modalAddress" class="font-bold text-emeraldDark-950"></span></div>
+                <div class="flex justify-between gap-2"><span class="font-bold text-slate-600">أقرب مسجد:</span><span id="modalMosque" class="font-bold text-emeraldDark-950"></span></div>
+            </div>
+            <button type="button" onclick="closeModal('successModal')" class="w-full py-3 rounded-xl bg-emeraldDark-900 hover:bg-emeraldDark-800 text-white font-bold text-sm sm:text-base transition-all shadow-md">
+                حسناً، إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================== نافذة تأكيد مسح الكل (Custom Confirm Modal) ======================== -->
+    <div id="clearAllModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emeraldDark-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-red-200 animate-fade-in">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-red-100 flex items-center justify-center">
+                <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">تأكيد مسح جميع السجلات</h3>
+            <p class="text-sm text-slate-600 mb-6">هل أنت متأكد من رغبتك في حذف جميع بيانات المسجلين نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="confirmClearAll()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all">نعم، امسح الكل</button>
+                <button type="button" onclick="closeModal('clearAllModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار سريعة (Toast) -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-emeraldDark-950 text-white px-5 py-3 rounded-xl shadow-xl border border-gold-400/60 text-sm font-bold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+        <span id="toastText">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- ======================== 6. التذييل (Footer) ======================== -->
+    <footer class="bg-emeraldDark-950 text-emeraldDark-50/90 border-t-2 border-gold-400 py-6 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 flex-shrink-0 rounded-full bg-white p-0.5 border-2 border-gold-400 shadow-sm overflow-hidden flex items-center justify-center">
+                    <img src="شعار.jpeg" alt="شعار الدائرة القرآنية - حي الأمل" class="w-full h-full object-contain rounded-full" onerror="this.src='https://placehold.co/80x80/ffffff/064e3b?text=شعار'">
+                </div>
+                <div class="text-right">
+                    <p class="font-extrabold text-white">الدائرة القرآنية - حي الأمل</p>
+                    <p class="text-gold-300 text-xs font-bold">قسم الأصوات الندية</p>
+                </div>
+            </div>
+            <p class="text-center sm:text-left text-emeraldDark-100/80">
+                © <span id="currentYear"></span> جميع الحقوق محفوظة لـ الدائرة القرآنية - حي الأمل.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ======================== كود JavaScript النظيف ======================== -->
+   <script>
+        const STORAGE_KEY = 'qurani_circle_amel_beautiful_voice_v1';
+        // ضع رابط Google Apps Script Web App URL هنا (ينتهي بـ /exec)
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgxsh9kJmHtgHSKlMQ0QS1uiTC3-t8KenTGe80fpgkfUO6CgFbYuwB2LBiuk--SeSJIg/exec';
+
+        let participants = [];
+        let toastTimer = null;
+
+        // دالة إرسال البيانات إلى Google Sheets
+        async function sendToGoogleSheets(record) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('ضع_رابط')) {
+                console.warn('لم يتم ضبط رابط Google Apps Script بعد.');
+                return false;
+            }
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(record)
+                });
+                return true;
+            } catch (err) {
+                console.error('خطأ في الإرسال إلى Google Sheets:', err);
+                return false;
+            }
+        }
+
+        // تحميل البيانات من localStorage
+        function loadParticipants() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                participants = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(participants)) {
+                    participants = [];
+                }
+            } catch (error) {
+                participants = [];
+            }
+            updateCounters();
+        }
+
+        // حفظ البيانات في localStorage
+        function saveParticipants() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
+            } catch (error) {
+                showToast('تعذر حفظ البيانات في المتصفح');
+            }
+            updateCounters();
+        }
+
+        // تحديث عدادات المسجلين
+        function updateCounters() {
+            const count = participants.length;
+            const headerBadge = document.getElementById('headerCountBadge');
+            const totalDisplay = document.getElementById('totalCountDisplay');
+            if (headerBadge) headerBadge.textContent = count;
+            if (totalDisplay) totalDisplay.textContent = count;
+        }
+
+        // التنقل بين واجهة الزائر ولوحة الإدارة
+        function showPublicView() {
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('publicView').classList.remove('hidden');
+            document.getElementById('toggleAdminText').textContent = 'لوحة الإدارة';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAdminView() {
+            document.getElementById('publicView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+            document.getElementById('toggleAdminText').textContent = 'صفحة التسجيل';
+            renderParticipants();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAdminView() {
+            const adminView = document.getElementById('adminView');
+            if (adminView.classList.contains('hidden')) {
+                showAdminView();
+            } else {
+                showPublicView();
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            const publicView = document.getElementById('publicView');
+            if (publicView.classList.contains('hidden')) {
+                document.getElementById('adminView').classList.add('hidden');
+                publicView.classList.remove('hidden');
+                document.getElementById('toggleAdminText').textContent = 'لوحة الإدارة';
+            }
+            const target = document.getElementById(sectionId);
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50);
+            }
+        }
+
+        // إظهار رسالة Toast سريعة
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // إغلاق النوافذ المنبثقة
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openClearAllModal() {
+            if (participants.length === 0) {
+                showToast('لا توجد سجلات لمسحها');
+                return;
+            }
+            document.getElementById('clearAllModal').classList.remove('hidden');
+        }
+
+        function confirmClearAll() {
+            participants = [];
+            saveParticipants();
+            renderParticipants();
+            closeModal('clearAllModal');
+            showToast('تم مسح جميع السجلات بنجاح');
+        }
+
+        // دوال التحقق من الحقول
+        function setFieldError(fieldId, message) {
+            const input = document.getElementById(fieldId);
+            const errorEl = document.getElementById(fieldId + 'Error');
+            if (input) {
+                input.classList.remove('border-slate-300', 'focus:ring-emeraldDark-700');
+                input.classList.add('border-red-500', 'bg-red-50/40', 'focus:ring-red-500');
+            }
+            if (errorEl) {
+                errorEl.textContent = '⚠ ' + message;
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function clearFieldError(fieldId) {
+            const input = document.getElementById(fieldId);
+            const errorEl = document.getElementById(fieldId + 'Error');
+            if (input) {
+                input.classList.remove('border-red-500', 'bg-red-50/40', 'focus:ring-red-500');
+                input.classList.add('border-slate-300', 'focus:ring-emeraldDark-700');
+            }
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+        }
+
+        function validateSingleField(fieldId) {
+            const input = document.getElementById(fieldId);
+            if (!input) return { valid: true, shortMsg: '' };
+            const rawValue = input.value.trim();
+
+            if (fieldId === 'fullName') {
+                const words = rawValue.split(/\s+/).filter(Boolean);
+                if (!rawValue) return { valid: false, msg: 'يرجى إدخال الاسم الرباعي (لا يمكن ترك الحقل فارغاً).', shortMsg: 'الاسم فارغ' };
+                if (words.length < 4) return { valid: false, msg: 'يجب كتابة الاسم الرباعي كاملاً (4 كلمات على الأقل).', shortMsg: 'الاسم أقل من الرباعي' };
+            } else if (fieldId === 'phone') {
+                const digits = rawValue.replace(/\s+/g, '');
+                if (!digits) return { valid: false, msg: 'يرجى إدخال رقم الجوال (لا يمكن ترك الحقل فارغاً).', shortMsg: 'رقم الجوال فارغ' };
+                if (!/^[0-9]+$/.test(digits)) return { valid: false, msg: 'رقم الجوال يجب أن يحتوي على أرقام فقط.', shortMsg: 'رقم الجوال يحتوي على غير أرقام' };
+                if (digits.length < 10) return { valid: false, msg: 'رقم الجوال يجب أن لا يقل عن 10 أرقام.', shortMsg: 'رقم الجوال أقل من 10 أرقام' };
+            } else if (fieldId === 'whatsapp') {
+                const digits = rawValue.replace(/\s+/g, '');
+                if (!digits) return { valid: false, msg: 'يرجى إدخال رقم الواتس (لا يمكن ترك الحقل فارغاً).', shortMsg: 'رقم الواتس فارغ' };
+                if (!/^[0-9]+$/.test(digits)) return { valid: false, msg: 'رقم الواتس يجب أن يحتوي على أرقام فقط.', shortMsg: 'رقم الواتس يحتوي على غير أرقام' };
+                if (!(digits.startsWith('00970') || digits.startsWith('00972'))) return { valid: false, msg: 'يجب أن يبدأ رقم الواتس بالمقدمة 00970 أو 00972.', shortMsg: 'مقدمة الواتس غير صحيحة' };
+                if (digits.length < 13) return { valid: false, msg: 'رقم الواتس غير مكتمل (يجب أن لا يقل عن 13 رقماً).', shortMsg: 'رقم الواتس أقل من 13 رقماً' };
+            } else if (fieldId === 'address') {
+                if (!rawValue) return { valid: false, msg: 'يرجى إدخال مكان السكن (لا يمكن ترك الحقل فارغاً).', shortMsg: 'مكان السكن فارغ' };
+            } else if (fieldId === 'mosque') {
+                if (!rawValue) return { valid: false, msg: 'يرجى إدخال اسم أقرب مسجد (لا يمكن ترك الحقل فارغاً).', shortMsg: 'أقرب مسجد فارغ' };
+            }
+
+            return { valid: true, shortMsg: '' };
+        }
+
+        // إخفاء الخطأ تلقائياً عند تصحيح الكتابة
+        function handleFieldInput(fieldId) {
+            const result = validateSingleField(fieldId);
+            if (result.valid) {
+                clearFieldError(fieldId);
+            }
+        }
+
+        // معالجة إرسال النموذج + الإرسال إلى Google Sheets
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fields = ['fullName', 'phone', 'whatsapp', 'address', 'mosque'];
+            const shortErrors = [];
+
+            fields.forEach(fieldId => {
+                clearFieldError(fieldId);
+                const result = validateSingleField(fieldId);
+                if (!result.valid) {
+                    setFieldError(fieldId, result.msg);
+                    shortErrors.push(result.shortMsg);
+                }
+            });
+
+            const errorBox = document.getElementById('formErrorBox');
+            const errorText = document.getElementById('formErrorText');
+
+            if (shortErrors.length > 0) {
+                errorText.textContent = 'تنبيه: يرجى تصحيح الأخطاء التالية: ' + shortErrors.join('، ') + '.';
+                errorBox.classList.remove('hidden');
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim().replace(/\s+/g, '');
+            const whatsapp = document.getElementById('whatsapp').value.trim().replace(/\s+/g, '');
+            const address = document.getElementById('address').value.trim();
+            const mosque = document.getElementById('mosque').value.trim();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'جاري إرسال طلب التسجيل...';
+            }
+
+            const now = new Date();
+            const createdAt = now.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            }) + ' - ' + now.toLocaleTimeString('ar-EG', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const newRecord = {
+                id: Date.now(),
+                fullName,
+                phone,
+                whatsapp,
+                address,
+                mosque,
+                createdAt
+            };
+
+            // إرسال البيانات إلى Google Sheets
+            const sentToSheet = await sendToGoogleSheets(newRecord);
+
+            // حفظ نسخة محلية في المتصفح (لوحة الإدارة)
+            participants.unshift(newRecord);
+            saveParticipants();
+
+            // إعادة تفعيل زر الإرسال
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+
+            if (sentToSheet) {
+                showToast('تم إرسال وحفظ طلب التسجيل في Google Sheets بنجاح');
+            } else {
+                showToast('تم الحفظ محلياً (تحقق من رابط Google Sheets)');
+            }
+
+            // عرض نافذة التأكيد مع ملخص البيانات
+            document.getElementById('modalName').textContent = fullName;
+            document.getElementById('modalPhone').textContent = phone;
+            document.getElementById('modalWhatsapp').textContent = whatsapp;
+            document.getElementById('modalAddress').textContent = address;
+            document.getElementById('modalMosque').textContent = mosque;
+            document.getElementById('successModal').classList.remove('hidden');
+
+            // تفريغ النموذج وإزالة أي تنسيقات خطأ
+            this.reset();
+            fields.forEach(clearFieldError);
+        });
+
+        // عرض المشاركين في جدول لوحة الإدارة
+        function renderParticipants() {
+            const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const tbody = document.getElementById('participantsTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = participants.filter(p => {
+                return (
+                    (p.fullName || '').toLowerCase().includes(query) ||
+                    (p.phone || '').toLowerCase().includes(query) ||
+                    (p.whatsapp || '').toLowerCase().includes(query) ||
+                    (p.address || '').toLowerCase().includes(query) ||
+                    (p.mosque || '').toLowerCase().includes(query)
+                );
+            });
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((p, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-emeraldDark-50/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-center font-bold text-slate-500">${index + 1}</td>
+                    <td class="py-3.5 px-4 font-bold text-emeraldDark-950 whitespace-nowrap">${escapeHtml(p.fullName)}</td>
+                    <td class="py-3.5 px-4 font-mono text-slate-800 whitespace-nowrap" dir="ltr">${escapeHtml(p.phone)}</td>
+                    <td class="py-3.5 px-4 font-mono text-emeraldDark-800 whitespace-nowrap" dir="ltr">${escapeHtml(p.whatsapp)}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">${escapeHtml(p.address)}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">${escapeHtml(p.mosque)}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(p.createdAt)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button type="button" onclick="deleteParticipant(${p.id})" title="حذف السجل" class="inline-flex items-center justify-center p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // حذف سجل فردي
+        function deleteParticipant(id) {
+            participants = participants.filter(p => p.id !== id);
+            saveParticipants();
+            renderParticipants();
+            showToast('تم حذف السجل بنجاح');
+        }
+
+        // تصدير القائمة كملف Excel (CSV) مع UTF-8 BOM لدعم اللغة العربية
+        function exportToCSV() {
+            if (participants.length === 0) {
+                showToast('لا توجد بيانات لتصديرها');
+                return;
+            }
+
+            const headers = ['م', 'الاسم الرباعي', 'رقم الجوال', 'رقم الواتس', 'مكان السكن', 'أقرب مسجد', 'تاريخ التسجيل'];
+            const rows = participants.map((p, i) => [
+                i + 1,
+                `"${String(p.fullName || '').replace(/"/g, '""')}"`,
+                `"${String(p.phone || '').replace(/"/g, '""')}"`,
+                `"${String(p.whatsapp || '').replace(/"/g, '""')}"`,
+                `"${String(p.address || '').replace(/"/g, '""')}"`,
+                `"${String(p.mosque || '').replace(/"/g, '""')}"`,
+                `"${String(p.createdAt || '').replace(/"/g, '""')}"`
+            ].join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'مسابقة_أجمل_صوت_المسجلين.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف Excel (CSV) بنجاح');
+        }
+
+        // نسخ القائمة إلى الحافظة
+        function copyAllData() {
+            if (participants.length === 0) {
+                showToast('لا توجد بيانات لنسخها');
+                return;
+            }
+
+            const lines = participants.map((p, i) =>
+                `${i + 1}. ${p.fullName} | جوال: ${p.phone} | واتس: ${p.whatsapp} | السكن: ${p.address} | المسجد: ${p.mosque}`
+            );
+            const textToCopy = 'قائمة المسجلين في مسابقة أجمل صوت (الأصوات الندية - حي الأمل):\n\n' + lines.join('\n');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ القائمة بنجاح');
+            } catch (error) {
+                showToast('تعذر نسخ القائمة');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // حماية النصوص عند العرض في الجدول
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            loadParticipants();
+        });
+
+
+        // ===== إضافة مجال المشاركة (جاهز للّصق في آخر السكربت) =====
+        (function initParticipationTrack() {
+            const form = document.getElementById('registrationForm');
+            if (!form) return;
+
+            // منع الإرسال إذا لم يختر المشارك مجال المشاركة
+            form.addEventListener('submit', function (e) {
+                const checked = document.querySelector('input[name="participationTrack"]:checked');
+                const errEl = document.getElementById('participationTrackError');
+                const errorBox = document.getElementById('formErrorBox');
+                const errorText = document.getElementById('formErrorText');
+
+                if (!checked) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    if (errEl) {
+                        errEl.textContent = '⚠ يرجى اختيار مجال المشاركة.';
+                        errEl.classList.remove('hidden');
+                    }
+                    if (errorBox && errorText) {
+                        errorText.textContent = 'تنبيه: يرجى اختيار مجال المشاركة قبل إرسال الطلب.';
+                        errorBox.classList.remove('hidden');
+                        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    return;
+                }
+
+                if (errEl) {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
+            }, true); // true تجعل الفحص يعمل قبل معالج الإرسال الأصلي
+
+            // إخفاء رسالة الخطأ تلقائياً بمجرد الاختيار
+            document.querySelectorAll('input[name="participationTrack"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    const errEl = document.getElementById('participationTrackError');
+                    if (errEl) {
+                        errEl.textContent = '';
+                        errEl.classList.add('hidden');
+                    }
+                });
+            });
+
+            // إرفاق قيمة مجال المشاركة تلقائياً مع البيانات المرسلة إلى Google Sheets
+            const originalFetch = window.fetch;
+            window.fetch = function (url, options) {
+                if (options && options.body && typeof options.body === 'string' && typeof GOOGLE_SCRIPT_URL !== 'undefined' && url === GOOGLE_SCRIPT_URL) {
+                    try {
+                        const checked = document.querySelector('input[name="participationTrack"]:checked');
+                        const data = JSON.parse(options.body);
+                        data.participationTrack = checked ? checked.value : '';
+                        options.body = JSON.stringify(data);
+                    } catch (err) {
+                        console.error('تعذر إضافة مجال المشاركة للطلب:', err);
+                    }
+                }
+                return originalFetch.apply(this, arguments);
+            };
+        })();
+    </script>
+</body>
+</html>
